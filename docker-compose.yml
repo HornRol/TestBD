@@ -1,0 +1,36 @@
+# Лабораторна робота № 6. Безпека веб-застосунків і БД (навчальний ВРАЗЛИВИЙ стенд)
+# Запуск:  cp .env.example .env  &&  docker compose up -d --build     Сайт: http://localhost:8081
+# УВАГА: застосунок навмисно вразливий — не публікуйте його в інтернет! Порт відкрито лише на 127.0.0.1.
+name: lab6
+services:
+  db:
+    image: mysql:8.0
+    container_name: lab6_db
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: .
+    container_name: lab6_web
+    ports: ["127.0.0.1:8081:80"]
+    environment:
+      DB_HOST: db
+      DB_NAME: secdemo
+      DB_USER: root                 # ПОМИЛКА, яку ви виправите у кроці 5: перейти на обліковий запис app_sec
+      DB_PASS: rootsecret
+    volumes:
+      - ./app/public:/var/www/html
+      - ./app/src:/var/www/src
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  db_data:

