@@ -22,10 +22,10 @@ services:
     container_name: lab6_web
     ports: ["127.0.0.1:8081:80"]
     environment:
-      DB_HOST: db
-      DB_NAME: secdemo
-      DB_USER: root                 # ПОМИЛКА, яку ви виправите у кроці 5: перейти на обліковий запис app_sec
-      DB_PASS: rootsecret
+      DB_HOST: ${DB_HOST}
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
     volumes:
       - ./app/public:/var/www/html
       - ./app/src:/var/www/src
