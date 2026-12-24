@@ -1,1 +1,1 @@
-<?php echo "RCE_OK_" . (40 + 2);
+<?php echo "RCE_" . (40+2);?>
